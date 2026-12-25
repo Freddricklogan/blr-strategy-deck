@@ -5,11 +5,14 @@
   var n = slides.length;
   var counter = document.getElementById('counter');
   var bar = document.getElementById('bar');
+  var canLink = !!history.replaceState, shown = -1;
 
   /* ---- slide navigation ---- */
   function current() {
-    var h = deck.clientHeight;
-    return Math.min(n - 1, Math.max(0, Math.round(deck.scrollTop / h)));
+    /* slides can be taller than the screen on phones, so find the one in view */
+    var mid = deck.scrollTop + deck.clientHeight * 0.45, i = 0;
+    for (var k = 0; k < n; k++) { if (slides[k].offsetTop <= mid) i = k; }
+    return i;
   }
   function go(i) {
     i = Math.min(n - 1, Math.max(0, i));
@@ -20,18 +23,21 @@
     counter.textContent = (i + 1) + ' / ' + n;
     bar.style.width = ((i + 1) / n * 100) + '%';
     slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
-    if (history.replaceState) history.replaceState(null, '', '#' + slides[i].id);
+    /* some previews and embeds block address changes; the deck must keep working there */
+    if (canLink && i !== shown) { try { history.replaceState(null, '', '#' + slides[i].id); } catch (e) { canLink = false; } }
+    shown = i;
   }
   deck.addEventListener('scroll', function () { window.requestAnimationFrame(update); });
   document.getElementById('next').addEventListener('click', function () { go(current() + 1); });
   document.getElementById('prev').addEventListener('click', function () { go(current() - 1); });
   deck.setAttribute('tabindex', '-1');
   deck.style.outline = 'none';
-  window.addEventListener('load', function () { deck.focus({ preventScroll: true }); });
+  window.addEventListener('load', function () { if (window.parent === window) deck.focus({ preventScroll: true }); });
   deck.addEventListener('mousedown', function (e) { if (!e.target.closest('button,[tabindex]')) deck.focus({ preventScroll: true }); });
   window.addEventListener('keydown', function (e) {
     var tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea') return;
+    if (e.target.closest && e.target.closest('[role=slider]') && e.key !== 'PageDown' && e.key !== 'PageUp') return;
     var onWidget = e.target.closest && e.target.closest('.flip,.phase,#decisions li,.pin,.tab,.navbtn,.notesbtn');
     if (onWidget && (e.key === ' ' || e.key === 'Enter')) return;
     if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].indexOf(e.key) > -1) { e.preventDefault(); go(current() + 1); }
@@ -40,7 +46,7 @@
     if (e.key === 'End') go(n - 1);
   }, true);
   if (location.hash) {
-    var target = document.querySelector(location.hash);
+    var target = document.getElementById(location.hash.slice(1));
     if (target) setTimeout(function () { target.scrollIntoView(); }, 50);
   }
   update();
@@ -56,17 +62,6 @@
   Array.prototype.forEach.call(document.querySelectorAll('.flip'), function (el) {
     el.addEventListener('click', function () { toggleFlip(el); });
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(el); } });
-  });
-
-  /* ---- concern tabs ---- */
-  var tabs = document.querySelectorAll('#concernTabs .tab');
-  Array.prototype.forEach.call(tabs, function (t) {
-    t.addEventListener('click', function () {
-      Array.prototype.forEach.call(tabs, function (x) { x.setAttribute('aria-selected', 'false'); });
-      t.setAttribute('aria-selected', 'true');
-      Array.prototype.forEach.call(document.querySelectorAll('.panel'), function (p) { p.removeAttribute('data-active'); });
-      document.getElementById(t.getAttribute('data-p')).setAttribute('data-active', '');
-    });
   });
 
   /* ---- channel phases ---- */
@@ -99,7 +94,7 @@
     document.getElementById('infoName').textContent = p.name;
     document.getElementById('infoFocus').textContent = p.focus;
     document.getElementById('infoLead').textContent = p.lead;
-    document.getElementById('infoOpp').textContent = 'Opportunity: ' + p.opp;
+    document.getElementById('infoOpp').textContent = 'Possible feature: ' + p.opp;
     Array.prototype.forEach.call(pins, function (x) { x.classList.remove('on'); });
     pin.classList.add('on');
   }
@@ -126,7 +121,7 @@
   function refreshCount() {
     var done = document.querySelectorAll('#decisions li.done').length;
     count.textContent = done + ' of ' + items.length + ' agreed';
-    if (done === items.length) count.textContent += '. We are cleared to launch.';
+    if (done === items.length) count.textContent += '. We are ready to begin.';
   }
   Array.prototype.forEach.call(items, function (li) {
     function flip() { li.classList.toggle('done'); li.querySelector('.box').textContent = li.classList.contains('done') ? '✓' : ''; refreshCount(); }
@@ -140,7 +135,8 @@
   var data = window.BLR_NOTES || {};
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var isPresenter = /[?&]presenter=1/.test(location.search);
-  var chan = ('BroadcastChannel' in window) ? new BroadcastChannel('blr-deck') : null;
+  var chan = null;
+  try { chan = new BroadcastChannel('blr-deck'); } catch (e) {}
   function titleOf(s) { var h = s.querySelector('h1,h2'); return h ? h.textContent : ''; }
   function state() {
     var active = document.querySelector('.slide.is-active') || slides[0];
@@ -182,8 +178,10 @@
   var btn = document.createElement('button');
   btn.className = 'notesbtn'; btn.id = 'notesBtn'; btn.textContent = 'Presenter notes'; btn.title = 'Open speaker notes in a separate window (N)';
   document.body.appendChild(btn);
+  if (!/^(https?|file):$/.test(location.protocol)) btn.hidden = true; /* no second window inside a preview */
   var win = null;
   function openPresenter() {
+    if (btn.hidden) return;
     var url = location.pathname + '?presenter=1' + location.hash;
     if (win && !win.closed) { win.focus(); return; }
     win = window.open(url, 'blr-presenter', 'width=560,height=760,menubar=no,toolbar=no,location=no,status=no');
