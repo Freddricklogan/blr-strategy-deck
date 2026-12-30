@@ -1,197 +1,120 @@
-/* BLR Center strategy deck: navigation, reveal, tabs, map, roadmap, decisions */
+/* Slides, arrows, overview, simple pickers and the notes window. No libraries. */
 (function () {
-  var deck = document.getElementById('deck');
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
-  var n = slides.length;
-  var counter = document.getElementById('counter');
-  var bar = document.getElementById('bar');
-  var canLink = !!history.replaceState, shown = -1;
+  var $ = function (id) { return document.getElementById(id); };
+  var all = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
+  var slides = all('.slide'), n = slides.length, cur = 0, body = document.body, canLink = true, chan = null;
+  try { chan = new BroadcastChannel('blr-deck-2027'); } catch (e) {}
 
-  /* ---- slide navigation ---- */
-  function current() {
-    /* slides can be taller than the screen on phones, so find the one in view */
-    var mid = deck.scrollTop + deck.clientHeight * 0.45, i = 0;
-    for (var k = 0; k < n; k++) { if (slides[k].offsetTop <= mid) i = k; }
-    return i;
+  /* ---- notes window ---- */
+  if (/[?&]notes=1/.test(location.search)) {
+    body.className = 'pres';
+    var pn = document.createElement('div'); pn.className = 'pn'; body.appendChild(pn);
+    var show = function (i) {
+      var s = slides[i]; pn.innerHTML = '';
+      var p = document.createElement('p'), h = document.createElement('h3'), u = document.createElement('ul');
+      p.textContent = 'Slide ' + (i + 1) + ' of ' + n; h.textContent = s.querySelector('h1,h2').textContent;
+      (window.BLR_NOTES[s.id] || []).forEach(function (t) { var l = document.createElement('li'); l.textContent = t; u.appendChild(l); });
+      pn.append(p, h, u);
+    };
+    if (chan) { chan.onmessage = function (e) { if (e.data.at != null) show(e.data.at); }; chan.postMessage({ ask: 1 }); }
+    document.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (d && chan) chan.postMessage({ step: d }); });
+    show(0); return;
   }
-  function go(i) {
-    i = Math.min(n - 1, Math.max(0, i));
-    slides[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  function update() {
-    var i = current();
-    counter.textContent = (i + 1) + ' / ' + n;
-    bar.style.width = ((i + 1) / n * 100) + '%';
-    slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
-    /* some previews and embeds block address changes; the deck must keep working there */
-    if (canLink && i !== shown) { try { history.replaceState(null, '', '#' + slides[i].id); } catch (e) { canLink = false; } }
-    shown = i;
-  }
-  deck.addEventListener('scroll', function () { window.requestAnimationFrame(update); });
-  document.getElementById('next').addEventListener('click', function () { go(current() + 1); });
-  document.getElementById('prev').addEventListener('click', function () { go(current() - 1); });
-  deck.setAttribute('tabindex', '-1');
-  deck.style.outline = 'none';
-  window.addEventListener('load', function () { if (window.parent === window) deck.focus({ preventScroll: true }); });
-  deck.addEventListener('mousedown', function (e) { if (!e.target.closest('button,[tabindex]')) deck.focus({ preventScroll: true }); });
-  window.addEventListener('keydown', function (e) {
-    var tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea') return;
-    if (e.target.closest && e.target.closest('[role=slider]') && e.key !== 'PageDown' && e.key !== 'PageUp') return;
-    var onWidget = e.target.closest && e.target.closest('.flip,.phase,#decisions li,.pin,.tab,.navbtn,.notesbtn');
-    if (onWidget && (e.key === ' ' || e.key === 'Enter')) return;
-    if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].indexOf(e.key) > -1) { e.preventDefault(); go(current() + 1); }
-    if (['ArrowUp', 'ArrowLeft', 'PageUp'].indexOf(e.key) > -1) { e.preventDefault(); go(current() - 1); }
-    if (e.key === 'Home') go(0);
-    if (e.key === 'End') go(n - 1);
-  }, true);
-  if (location.hash) {
-    var target = document.getElementById(location.hash.slice(1));
-    if (target) setTimeout(function () { target.scrollIntoView(); }, 50);
-  }
-  update();
 
-  /* ---- tap-to-open cards ---- */
-  function toggleFlip(el) {
-    var opening = !el.classList.contains('open');
-    var group = el.parentElement;
-    Array.prototype.forEach.call(group.querySelectorAll('.flip.open'), function (x) { if (x !== el) x.classList.remove('open'); });
-    el.classList.toggle('open', opening);
-    group.classList.toggle('has-open', opening);
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('.flip'), function (el) {
-    el.addEventListener('click', function () { toggleFlip(el); });
-    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(el); } });
+  /* ---- progress bar ---- */
+  slides.forEach(function (s, i) {
+    s.setAttribute('data-n', i + 1);
+    var b = document.createElement('button'); b.setAttribute('aria-label', 'Slide ' + (i + 1) + ': ' + s.querySelector('h1,h2').textContent);
+    if (i && s.dataset.s !== slides[i - 1].dataset.s) b.className = 'sec';
+    b.addEventListener('click', function () { go(i); }); $('dots').appendChild(b);
+    s.addEventListener('click', function () { if (body.classList.contains('over')) { overview(false); go(i); } });
   });
+  var marks = all('#dots button');
+  function go(i, quiet) {
+    cur = Math.max(0, Math.min(n - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle('on', k === cur); s.classList.toggle('before', k < cur); s.inert = k !== cur && !body.classList.contains('over'); });
+    marks.forEach(function (b, k) { b.classList.toggle('now', k === cur); b.classList.toggle('done', k < cur); });
+    $('counter').textContent = (cur + 1) + ' of ' + n; $('secName').textContent = slides[cur].dataset.s;
+    $('prev').disabled = !cur; $('next').disabled = cur === n - 1;
+    body.classList.toggle('on-dark', slides[cur].classList.contains('dark') && !body.classList.contains('over'));
+    slides[cur].scrollTop = 0;
+    /* some previews block address changes; the deck must keep working there */
+    if (canLink && !quiet) { try { history.replaceState(null, '', '#' + slides[cur].id); } catch (e) { canLink = false; } }
+    if (chan) chan.postMessage({ at: cur });
+    document.dispatchEvent(new CustomEvent('slide', { detail: slides[cur].id }));
+  }
+  function overview(on) { body.classList.toggle('over', on); $('all').textContent = on ? 'Close' : 'All slides'; go(cur); if (on) slides[cur].scrollIntoView({ block: 'center' }); }
+  $('prev').onclick = function () { go(cur - 1); }; $('next').onclick = function () { go(cur + 1); };
+  all('[data-go]').forEach(function (b) { b.onclick = function () { go(cur + 1); }; });
+  $('all').onclick = function () { overview(!body.classList.contains('over')); };
+  function notes() { window.open(location.pathname + '?notes=1', 'blr-notes', 'width=560,height=720'); }
+  if (/^(https?|file):$/.test(location.protocol)) $('notesBtn').onclick = notes; else $('notesBtn').hidden = true;
+  if (chan) chan.onmessage = function (e) { if (e.data.ask) chan.postMessage({ at: cur }); if (e.data.step) go(cur + e.data.step); };
 
-  /* ---- channel phases ---- */
-  var phaseBtns = document.querySelectorAll('#phasebar .tab');
-  var channels = document.querySelectorAll('#channels .ch');
-  Array.prototype.forEach.call(phaseBtns, function (b) {
-    b.addEventListener('click', function () {
-      Array.prototype.forEach.call(phaseBtns, function (x) { x.setAttribute('aria-selected', 'false'); });
-      b.setAttribute('aria-selected', 'true');
-      var ph = b.getAttribute('data-ph');
-      Array.prototype.forEach.call(channels, function (c) {
-        var mine = c.getAttribute('data-ph') === ph;
-        c.classList.toggle('dim', ph !== 'all' && !mine);
-        c.classList.toggle('lit', ph !== 'all' && mine);
-      });
+  /* left and right always change slides; charts use up and down */
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, btn = e.target.closest && e.target.closest('button');
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !btn)) { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(n - 1);
+    else if (k === 'Escape') overview(false);
+    else if (k === 'o' || k === 'O') overview(!body.classList.contains('over'));
+    else if ((k === 'n' || k === 'N') && !$('notesBtn').hidden) notes();
+  });
+  /* swipe on phones, but not while dragging a chart */
+  var sx = null, sy;
+  $('deck').addEventListener('touchstart', function (e) { sx = e.target.closest('[role=slider],.scroll') ? null : e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  $('deck').addEventListener('touchend', function (e) { if (sx == null || body.classList.contains('over')) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1)); });
+
+  /* ---- pickers ---- */
+  function picker(host, items, label, show) {
+    host = $(host);
+    items.forEach(function (it, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = label(it);
+      b.onclick = function () { all('button', host).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); show(it); };
+      host.appendChild(b); if (!i) b.click();
     });
-  });
-
-  /* ---- partner map ---- */
-  var partners = [
-    { name: 'R.A.G.E.', focus: 'Resident Association of Greater Englewood. Resident organizing, Englewood Village Meetings, outreach.', lead: 'Asiaha Butler, Co-founder and CEO. Mekazin Alexander, Board Chair.', opp: 'Resident engagement, events, co-posting to an existing Englewood audience' },
-    { name: 'Grow Greater Englewood', focus: 'Food sovereignty, urban agriculture, Urban Earth Corps, land stewardship.', lead: 'L. Anton Seals Jr., Executive Director. Atara Young, Board President.', opp: 'Green jobs, youth development, sustainability education' },
-    { name: 'Greater Englewood CDC', focus: 'Small business development, entrepreneurship, training, economic development.', lead: 'Shirley Oliphant, Director of Finance and Entrepreneur Center. John Gholar, Board Chair.', opp: 'Small-business features, workforce and training resources' },
-    { name: 'Imagine Englewood if', focus: 'Youth programs, environmental awareness, family wellness, We Grow Chicago.', lead: 'Leadership to confirm on the official site.', opp: 'Youth programming, community storytelling and events' },
-    { name: 'IMAN', focus: 'Inner-City Muslim Action Network. Health, arts, organizing, Go Green on Racine, Green ReEntry.', lead: 'Leadership to confirm on the official site.', opp: 'Green enterprise, healthy food, community wellness' }
+  }
+  window.BLR_picker = picker;
+  picker('audList', [
+    ['Donors and supporters', 'The Center is real, well run and worth starting with now.', 'LinkedIn, the Congressman\u2019s letter, and personal outreach by the Congressman and Paula', 'The mission, then why Englewood in three figures'],
+    ['Englewood residents', 'This is for us, and it respects us.', 'Instagram, partner organizations, and time spent in person', 'Neighbors saying what they would build on their block'],
+    ['Partners and agencies', 'The Center connects work already under way.', 'LinkedIn, Partner Spotlight and meetings', 'What a planning grant does, and does not, pay for'],
+    ['Students, alumni, volunteers', 'There is a useful way to help.', 'LinkedIn, Illinois Tech newsletters and the Opportunity Board', 'Specific roles with a start date and a contact']
+  ], function (a) { return a[0]; }, function (a) { $('audB').textContent = a[1]; $('audW').textContent = a[2]; $('audF').textContent = a[3]; });
+  picker('roleList', [
+    ['Congressman Rush', 'Founder', 'Sets the vision, mission and values. Approves anything in his name, image or voice.'],
+    ['Paula Hamernick', 'Fundraising and communications strategy', 'Sets priorities and message with Fred. Clears anything about giving.'],
+    ['Joel Hamernick', 'Interim director', 'Keeps programs, grants, partners and communications consistent. Assigns reviewers for posts outside the grant.'],
+    ['Fred Logan', 'Communications lead, reports to Paula', 'Runs the plan and the calendar. Checks facts, sources, consent and tone. Directs Naj.'],
+    ['Nasjé Adams (Naj)', 'Design and social media, reports to Fred', 'Designs, films, photographs and schedules approved posts. Reports what worked.'],
+    ['Pete Miller', 'Website and digital systems', 'Runs the website, email, accounts and security.'],
+    ['Vincent Barnes', 'CEP Strategies Consortium', 'Lead consultant for the DCEO grant. Leads program design, capital development, the Community Net-Zero Plan, and the Community Investment Fund; co-leads commercial development; and guides implementation across all grant activities, with the Center overseeing as grantee.'],
+    ['Audrey Gayles', 'Office and executive support', 'Runs the Congressman\u2019s schedule and office, and confirms contact details.'],
+    ['April Welch', 'Board Secretary', 'Confirms the board roster, biographies and consent. Connects us with Illinois Tech.'],
+    ['Vanessa Taliferro', 'Grant writer', 'Writes grant proposals in the same approved language.']
+  ], function (a) { return a[0]; }, function (a) { $('roleR').textContent = a[1]; $('roleX').textContent = a[2]; $('roleX').style.fontSize = a[2].length > 160 ? '1.3em' : ''; });
+  var paths = [
+    ['A routine post', 'Fred clears it', 'Photographs, listings and sourced figures from the approved list.'],
+    ['The Congressman\u2019s words or image', 'The Congressman', 'He sees it before it is scheduled. This includes his monthly letter.'],
+    ['A fact about the grant', 'Vincent Barnes', 'The approved status sentence and description are used word for word.'],
+    ['Housing, energy or health advice', 'Reviewer named by Joel', 'No reviewer yet. These posts wait until there is one.'],
+    ['Wills, taxes, credit or insurance', 'A qualified person', 'Joel to identify someone qualified. These posts never go out as general advice.'],
+    ['A partner or a resident', 'The person or partner shown', 'Written consent first, and they see the post before it runs.'],
+    ['Giving or donors', 'Paula Hamernick', 'One giving message, one giving link.']
   ];
-  var pins = document.querySelectorAll('.pin');
-  function showPartner(i, pin) {
-    var p = partners[i];
-    document.getElementById('infoName').textContent = p.name;
-    document.getElementById('infoFocus').textContent = p.focus;
-    document.getElementById('infoLead').textContent = p.lead;
-    document.getElementById('infoOpp').textContent = 'Possible feature: ' + p.opp;
-    Array.prototype.forEach.call(pins, function (x) { x.classList.remove('on'); });
-    pin.classList.add('on');
-  }
-  Array.prototype.forEach.call(pins, function (pin) {
-    var i = parseInt(pin.getAttribute('data-i'), 10);
-    pin.addEventListener('click', function () { showPartner(i, pin); });
-    pin.addEventListener('mouseenter', function () { showPartner(i, pin); });
-    pin.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showPartner(i, pin); } });
+  picker('pathList', paths, function (a) { return a[0]; }, function (a) {
+    $('pathSteps').innerHTML = '';
+    [['Draft', 'Naj, a week ahead'], ['Check', 'Fred: facts, source, tone'], ['Clear', a[1]], ['Record', 'Name and date'], ['Post', 'Naj schedules it']].forEach(function (s, i) {
+      var l = document.createElement('li'), b = document.createElement('b'), t = document.createElement('span'); b.textContent = s[0]; t.textContent = s[1]; if (i === 2) l.className = 'hot'; l.append(b, t); $('pathSteps').appendChild(l);
+    });
+    $('pathNote').textContent = a[2];
   });
+  all('#pillars button').forEach(function (b) { b.onclick = function () { all('#pillars button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }; });
+  var dec = all('#decList button');
+  dec.forEach(function (b) { b.onclick = function () { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); var k = dec.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; }).length; $('decCount').textContent = k + ' of ' + dec.length + ' agreed' + (k === dec.length ? '. Ready for January 11.' : ''); }; });
 
-  /* ---- roadmap phases ---- */
-  Array.prototype.forEach.call(document.querySelectorAll('#timeline .phase'), function (ph) {
-    function open() {
-      Array.prototype.forEach.call(document.querySelectorAll('#timeline .phase'), function (x) { x.classList.remove('open'); });
-      ph.classList.add('open');
-    }
-    ph.addEventListener('click', open);
-    ph.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-  });
-
-  /* ---- decisions checklist ---- */
-  var items = document.querySelectorAll('#decisions li');
-  var count = document.getElementById('decCount');
-  function refreshCount() {
-    var done = document.querySelectorAll('#decisions li.done').length;
-    count.textContent = done + ' of ' + items.length + ' agreed';
-    if (done === items.length) count.textContent += '. We are ready to begin.';
-  }
-  Array.prototype.forEach.call(items, function (li) {
-    function flip() { li.classList.toggle('done'); li.querySelector('.box').textContent = li.classList.contains('done') ? '✓' : ''; refreshCount(); }
-    li.addEventListener('click', flip);
-    li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
-  });
-})();
-
-/* ---- speaker notes: separate presenter window ---- */
-(function () {
-  var data = window.BLR_NOTES || {};
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
-  var isPresenter = /[?&]presenter=1/.test(location.search);
-  var chan = null;
-  try { chan = new BroadcastChannel('blr-deck'); } catch (e) {}
-  function titleOf(s) { var h = s.querySelector('h1,h2'); return h ? h.textContent : ''; }
-  function state() {
-    var active = document.querySelector('.slide.is-active') || slides[0];
-    var i = slides.indexOf(active);
-    return { id: active.id, i: i, n: slides.length, title: titleOf(active), next: slides[i + 1] ? titleOf(slides[i + 1]) : 'End of deck' };
-  }
-  function publish() {
-    var s = state();
-    try { localStorage.setItem('blr-deck-state', JSON.stringify(s)); } catch (e) {}
-    if (chan) chan.postMessage(s);
-  }
-
-  if (isPresenter) {
-    /* presenter window: notes only, follows the main deck */
-    document.body.classList.add('presenter');
-    document.title = 'Presenter notes';
-    var box = document.createElement('main');
-    box.className = 'pres';
-    box.innerHTML = '<p class="k">Speaker notes <span id="pCount"></span></p><h4 id="pTitle"></h4><ul id="pList"></ul><p class="k next">Next: <span id="pNext"></span></p><p class="hint">Keep this window on your screen. Use arrow keys here or on the deck; both stay in sync.</p>';
-    document.body.appendChild(box);
-    function show(s) {
-      document.getElementById('pCount').textContent = (s.i + 1) + ' / ' + s.n;
-      document.getElementById('pTitle').textContent = s.title;
-      document.getElementById('pNext').textContent = s.next;
-      var list = document.getElementById('pList'); list.innerHTML = '';
-      (data[s.id] || []).forEach(function (t) { var li = document.createElement('li'); li.textContent = t; list.appendChild(li); });
-      var target = document.getElementById(s.id);
-      if (target && !target.classList.contains('is-active')) target.scrollIntoView();
-    }
-    if (chan) chan.onmessage = function (e) { show(e.data); };
-    window.addEventListener('storage', function (e) { if (e.key === 'blr-deck-state' && e.newValue) show(JSON.parse(e.newValue)); });
-    try { var saved = localStorage.getItem('blr-deck-state'); if (saved) show(JSON.parse(saved)); else show(state()); } catch (e) { show(state()); }
-    /* arrow keys in the presenter window drive the main deck too */
-    document.getElementById('deck').addEventListener('scroll', function () { window.requestAnimationFrame(function () { var s = state(); show(s); if (chan) chan.postMessage({ cmd: 'go', id: s.id }); }); });
-    return;
-  }
-
-  /* main deck: open presenter window, broadcast position, obey presenter navigation */
-  var btn = document.createElement('button');
-  btn.className = 'notesbtn'; btn.id = 'notesBtn'; btn.textContent = 'Presenter notes'; btn.title = 'Open speaker notes in a separate window (N)';
-  document.body.appendChild(btn);
-  if (!/^(https?|file):$/.test(location.protocol)) btn.hidden = true; /* no second window inside a preview */
-  var win = null;
-  function openPresenter() {
-    if (btn.hidden) return;
-    var url = location.pathname + '?presenter=1' + location.hash;
-    if (win && !win.closed) { win.focus(); return; }
-    win = window.open(url, 'blr-presenter', 'width=560,height=760,menubar=no,toolbar=no,location=no,status=no');
-    setTimeout(publish, 600);
-  }
-  btn.addEventListener('click', openPresenter);
-  document.addEventListener('keydown', function (e) { if ((e.key === 'n' || e.key === 'N') && !e.metaKey && !e.ctrlKey) openPresenter(); });
-  document.getElementById('deck').addEventListener('scroll', function () { window.requestAnimationFrame(publish); });
-  if (chan) chan.onmessage = function (e) {
-    if (e.data && e.data.cmd === 'go') { var t = document.getElementById(e.data.id); if (t && !t.classList.contains('is-active')) t.scrollIntoView({ behavior: 'smooth' }); }
-  };
-  publish();
+  var h = slides.map(function (s) { return s.id; }).indexOf(location.hash.slice(1));
+  go(h > 0 ? h : 0, true);
 })();

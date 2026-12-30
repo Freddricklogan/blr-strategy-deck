@@ -7,274 +7,190 @@
 <meta name="description" content="Working communications strategy for the BLR Center for Flourishing Communities, prepared for the January 4, 2027 team session.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="logo"><b>BLR Center</b><span>for Flourishing Communities</span></div>
-<div id="deck">
+<header class="top"><p><b>BLR Center</b> for Flourishing Communities</p><p id="secName"></p></header>
+<main id="deck">
 
-<section class="slide" id="s1">
-  <div class="bg" style="background-image:url('img/st_martin.jpg')"></div>
-  <h1 class="rv">Afford to move in.<br>Afford to stay.<br>Pass it down.</h1>
-  <p class="lead rv">Communications strategy for 2027</p>
-  <p class="note rv">Working session, January 4, 2027 &middot; Fred Logan, PhD &middot; Nasjé Adams</p>
-</section>
-
-<section class="slide" id="s2">
-  <h2 class="rv">The foundation is built. Now we put it to work.</h2>
-  <div class="grid g3 rv">
-    <div class="card"><h3>What we have</h3><p>Origin story, mission, vision and values. A brand. A website. Program designs. A board. A team with clear roles.</p></div>
-    <div class="card"><h3>What is starting</h3><p>Planning for Net-Zero Englewood, homeownership counseling design, and lead remediation work with partners.</p></div>
-    <div class="card" style="border-color:var(--gold)"><h3>What comes first</h3><p>Operating support. Program grants pay for programs. They do not pay to run the institution behind them.</p></div>
-  </div>
-  <p class="note rv" style="margin-top:1.6em">In everything we publish, we keep four things apart: vision, proposals, funded commitments and results.</p>
-</section>
-
-<section class="slide" id="s3">
-  <div class="bg" style="background-image:url('img/englewood_pano_2012.jpg');background-color:var(--gold)"></div>
-  <h2 class="rv">January to March: four jobs, in this order</h2>
-  <div class="grid g4 rv">
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>1. Introduce the Center</h3><p>What it is, and what it is for</p><div class="more">One sentence anyone on the team can say. The same sentence on the website, on social media and in every meeting.</div></div>
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>2. Tell the founder's story</h3><p>Why it leads here</p><div class="more">A childhood of moving from home to home. Community programs that became public policy. A conviction that lasting change needs institutions.</div></div>
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>3. Explain the need</h3><p>With current, sourced figures</p><div class="more">Housing costs, older homes, property taxes and vacant land, told with respect for the people who live there.</div></div>
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>4. Build confidence</h3><p>For donors and partners</p><div class="more">Consistent, accurate and professional everywhere someone looks us up.</div></div>
+<section class="slide dark" id="cover" data-s="Opening">
+  <div class="photo" style="background-image:url('img/st_martin.jpg')"></div>
+  <div class="fill">
+    <h1>Afford to move in.<br>Afford to stay.<br>Pass it down.</h1>
+    <p class="big">Communications strategy, 2027</p>
+    <p class="small">Team working session, January 4 &middot; Fred Logan, PhD, and Nasjé Adams</p>
+    <button class="go" data-go="next">Begin <span aria-hidden="true">&rarr;</span></button>
   </div>
 </section>
 
-<section class="slide" id="s4">
-  <h2 class="rv">Englewood has lost four in ten residents since 2000</h2>
-  <div class="viz2 rv">
+<section class="slide" id="summary" data-s="Opening">
+  <h2>We are ready to launch on January 11, once three things are settled</h2>
+  <div class="body three">
+    <div><p class="num">1</p><h3>Who approves</h3><p>Fred clears routine posts. The Congressman clears anything in his name, image or voice. We need that confirmed.</p></div>
+    <div><p class="num">2</p><h3>Who checks the facts</h3><p><b id="nJoel">24</b> posts need a reviewer from Joel. <b id="nQual">14</b> on money and legal topics need someone qualified in those areas.</p></div>
+    <div><p class="num">3</p><h3>Who holds the accounts</h3><p>Every account belongs to the Center, with two administrators and a second sign-in step.</p></div>
+  </div>
+  <p class="foot">January 4 to 8 is for final revisions. Nothing is posted before Monday, January 11.</p>
+</section>
+
+<section class="slide" id="initiative" data-s="Where we stand">
+  <h2>Net-Zero Englewood would use energy investment to build a stronger neighborhood</h2>
+  <div class="body scene">
+    <div id="block"></div>
+    <div class="read" aria-live="polite"><h3 id="blT"></h3><p id="blX" class="big"></p><p class="hint">Select part of the block</p></div>
+  </div>
+  <p class="foot"><b>Status:</b> The Center's Englewood Net-Zero proposal passed the State's merit review, and a $1,000,000 planning grant is pending a final agreement with DCEO. The grant would pay for planning, not construction.</p>
+</section>
+
+<section class="slide" id="people" data-s="Why Englewood">
+  <h2>Englewood has lost 42% of its residents since 2000. The city has lost 6%.</h2>
+  <div class="body wide">
     <div id="popChart" class="chart"></div>
     <div class="read" aria-live="polite">
-      <p class="readk" id="popYear"></p>
-      <p class="readrow"><i class="sw e"></i><span><b id="popE"></b> Englewood</span></p>
-      <p class="readrow"><i class="sw c"></i><span><b id="popC"></b> Chicago</span></p>
-      <p class="note" id="popNote"></p>
+      <h3 id="popYear"></h3>
+      <p class="val"><i class="sw e"></i><b id="popE"></b><span>Englewood</span></p>
+      <p class="val"><i class="sw c"></i><b id="popC"></b><span>Chicago</span></p>
+      <p id="popNote"></p><p class="hint">Drag across the chart</p>
     </div>
   </div>
-  <p class="note rv src">Population compared with 2000. Drag across the chart to move between years. Source: Chicago Metropolitan Agency for Planning, <a href="https://www.cmap.illinois.gov/wp-content/uploads/dlm_uploads/Englewood.pdf">Englewood Community Data Snapshot</a>, June 2026. The 2024 point is a 2020 to 2024 survey estimate.</p>
+  <p class="foot">Population compared with 2000. Source: Chicago Metropolitan Agency for Planning (CMAP), <a href="https://cmap.illinois.gov/wp-content/uploads/dlm_uploads/Englewood.pdf">Englewood snapshot</a>, June 2026. The 2024 point is a 2020 to 2024 survey estimate.</p>
 </section>
 
-<section class="slide" id="s4b">
-  <h2 class="rv">Picture 100 homes in each place</h2>
-  <div class="tabs rv" id="homeTabs" role="group" aria-label="Choose a question"></div>
-  <div class="homes rv">
-    <div><p class="big2"><i class="sw e"></i><b id="hE"></b> Englewood</p><div id="dotsE"></div></div>
-    <div><p class="big2"><i class="sw c"></i><b id="hC"></b> Chicago</p><div id="dotsC"></div></div>
-    <p class="lead" id="homeText" aria-live="polite"></p>
+<section class="slide" id="hundred" data-s="Why Englewood">
+  <h2>Out of every 100, the gap with the rest of Chicago is easy to see</h2>
+  <div class="tabs" id="homeTabs" role="group" aria-label="Choose a measure"></div>
+  <div class="body homes">
+    <div><p class="val"><i class="sw e"></i><b id="hE"></b><span>Englewood</span></p><div id="dotsE"></div></div>
+    <div><p class="val"><i class="sw c"></i><b id="hC"></b><span>Chicago</span></p><div id="dotsC"></div></div>
+    <p class="big" id="homeText" aria-live="polite"></p>
   </div>
-  <p class="note rv src">Each dot is one in 100, rounded. Source: CMAP, Englewood snapshot, June 2026 (2020 to 2024 survey estimates). Housing cost totals are added up from the published table.</p>
+  <p class="foot">Each dot is one in 100, rounded. Source: CMAP, Englewood snapshot, June 2026 (2020 to 2024 survey estimates). Housing cost totals are added up from the published table.</p>
 </section>
 
-<section class="slide" id="s5">
-  <div class="bg" style="background-image:url('img/antioch_church.jpg');background-color:var(--red)"></div>
-  <h2 class="rv">One message, three ideas to build on it</h2>
-  <div class="grid g3 rv">
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>Homeownership builds wealth</h3><p>Afford to move in, and pass it down</p><div class="more">Buying a home, keeping it, and handing it on in good order. For many families, the home is most of what they own.</div></div>
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>Energy savings are economic development</h3><p>Afford to stay</p><div class="more">A lower bill keeps a home affordable every month, and the work of lowering it creates local jobs.</div></div>
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>Safe homes are healthy homes</h3><p>Lead remediation</p><div class="more">Removing lead protects children, and trains neighbors for skilled work.</div></div>
-  </div>
-  <p class="lead rv" style="margin-top:1.4em">Warm, direct and plain. Residents come first, as people with plans.</p>
-</section>
-
-<section class="slide" id="s6">
-  <h2 class="rv">Four audiences, four doors in</h2>
-  <div class="grid g4 rv">
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>Donors and supporters</h3><p>The Center is real and worth starting with now</p><div class="more">LinkedIn, the Congressman's letter, and personal outreach.</div></div>
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>Englewood residents</h3><p>This is for us, and it respects us</p><div class="more">Instagram, partner organizations, and time spent in person.</div></div>
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>Partners and agencies</h3><p>It connects work already under way</p><div class="more">LinkedIn, Partner Spotlight, and meetings.</div></div>
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>Students, alumni, volunteers</h3><p>There is a useful way to help</p><div class="more">LinkedIn, Illinois Tech newsletters, and the Opportunity Board.</div></div>
-  </div>
-</section>
-
-<section class="slide" id="s7">
-  <h2 class="rv">People already doing the work in Englewood</h2>
-  <div class="mapwrap rv">
-    <svg class="map" viewBox="0 0 640 500" role="img" aria-label="Schematic map of Englewood and surrounding Chicago community areas with partner pins">
-      <rect class="area" x="40" y="40" width="150" height="110"/><text x="52" y="66">Gage Park</text>
-      <rect class="area" x="190" y="40" width="200" height="110"/><text x="202" y="66">New City</text>
-      <rect class="area" x="390" y="40" width="110" height="110"/><text x="398" y="66">Fuller Park</text>
-      <rect class="area" x="500" y="40" width="110" height="200"/><text x="508" y="66">Washington</text><text x="508" y="82">Park</text>
-      <rect class="area" x="40" y="150" width="150" height="200"/><text x="52" y="176">Chicago Lawn</text>
-      <rect class="area" x="190" y="150" width="120" height="200"/><text x="200" y="176">West</text><text x="200" y="194">Englewood</text>
-      <rect class="focus" x="310" y="150" width="190" height="200"/><text class="title" x="340" y="200">Englewood</text><text x="340" y="220" class="lbl">Where we start</text>
-      <rect class="area" x="500" y="240" width="110" height="110"/><text x="508" y="266">Greater Grand</text><text x="508" y="282">Crossing</text>
-      <rect class="area" x="40" y="350" width="150" height="110"/><text x="52" y="376">Ashburn</text>
-      <rect class="area" x="190" y="350" width="310" height="110"/><text x="202" y="376">Auburn Gresham</text>
-      <rect class="area" x="500" y="350" width="110" height="110"/><text x="508" y="376">Chatham</text>
-      <line class="road" x1="40" y1="150" x2="610" y2="150"/><text class="lbl" x="44" y="146">Garfield Blvd (55th)</text>
-      <line class="road" x1="40" y1="250" x2="500" y2="250"/><text class="lbl" x="44" y="246">63rd St</text>
-      <line class="road" x1="40" y1="350" x2="610" y2="350"/><text class="lbl" x="44" y="346">75th St</text>
-      <line class="road" x1="190" y1="40" x2="190" y2="460"/><text class="lbl" x="194" y="474">Western</text>
-      <line class="road" x1="310" y1="40" x2="310" y2="460"/><text class="lbl" x="314" y="474">Racine</text>
-      <line class="road" x1="500" y1="40" x2="500" y2="460"/><text class="lbl" x="504" y="474">Dan Ryan</text>
-      <g class="pin" tabindex="0" data-i="0"><circle cx="420" cy="300" r="7"/><text x="432" y="304">R.A.G.E.</text></g>
-      <g class="pin" tabindex="0" data-i="1"><circle cx="350" cy="325" r="7"/><text x="362" y="329">Grow Greater Englewood</text></g>
-      <g class="pin" tabindex="0" data-i="2"><circle cx="470" cy="265" r="7"/><text x="372" y="256">Greater Englewood CDC</text></g>
-      <g class="pin" tabindex="0" data-i="3"><circle cx="250" cy="300" r="7"/><text x="200" y="320">Imagine Englewood if</text></g>
-      <g class="pin" tabindex="0" data-i="4"><circle cx="120" cy="300" r="7"/><text x="100" y="320">IMAN</text></g>
-      <text x="40" y="496" class="lbl">Schematic, not to scale. Select a pin.</text>
-    </svg>
-    <div class="info" id="info">
-      <p class="k">Organization</p>
-      <h3 id="infoName">Five to meet first</h3>
-      <p id="infoFocus">We researched these for possible features. None is a formal partner yet, and each would be asked first.</p>
-      <p id="infoLead"></p>
-      <p id="infoOpp" class="k"></p>
+<section class="slide" id="energy" data-s="Why Englewood">
+  <h2>For one in four low-income households in the Chicago area, energy takes more than 15% of income</h2>
+  <div class="body">
+    <div id="strip" class="chart"></div>
+    <div class="cols">
+      <p id="stripRead" class="big" aria-live="polite"></p>
+      <p class="side"><b>46%</b> of Peoples Gas accounts in Englewood's 60621 ZIP code were more than 30 days past due in September 2023.</p>
     </div>
   </div>
+  <p class="foot">Shares are for the Chicago metropolitan area, not Englewood alone. Dollar amounts are simple arithmetic on Englewood's median household income of $31,397 (CMAP, June 2026). Sources: <a href="https://www.aceee.org/sites/default/files/pdfs/data_update_-_city_energy_burdens_0.pdf">ACEEE, City Energy Burdens</a>, September 2024; Illinois PIRG analysis in the <a href="https://chicago.suntimes.com/2023/11/13/23950895/peoples-gas-rate-hike-illinois-commerce-commission-pirg-aarp">Chicago Sun-Times</a>, November 13, 2023.</p>
 </section>
 
-<section class="slide" id="s8">
-  <h2 class="rv">Two channels done well. More when we have earned them.</h2>
-  <div class="phasebar rv" id="phasebar">
-    <button class="tab" aria-selected="true" data-ph="all">All</button>
-    <button class="tab" aria-selected="false" data-ph="1">From January 11</button>
-    <button class="tab" aria-selected="false" data-ph="2">From March, after review</button>
-    <button class="tab" aria-selected="false" data-ph="3">Decide April 1</button>
+<section class="slide" id="message" data-s="What we say">
+  <h2>One message carries three ideas, each with its own month to lead</h2>
+  <div class="body pillars" id="pillars">
+    <button aria-pressed="true"><span class="p1">Afford to move in</span><span class="p2">Homeownership builds wealth</span><span class="p3">Buying a home, keeping it, and handing it on in good order. February and June.</span></button>
+    <button aria-pressed="false"><span class="p1">Afford to stay</span><span class="p2">Energy savings are economic development</span><span class="p3">A lower bill keeps a home affordable every month, and lowering it is local work. March.</span></button>
+    <button aria-pressed="false"><span class="p1">Pass it down</span><span class="p2">Safe homes are healthy homes</span><span class="p3">Repairs, lead safety and clear titles protect children and what families have built. May.</span></button>
   </div>
-  <div class="channels rv" id="channels">
-    <div class="ch" data-ph="1"><b>Instagram</b><small>Three posts a week, with Stories at events. The community's channel.</small></div>
-    <div class="ch" data-ph="1"><b>LinkedIn</b><small>Two posts a week. Partners, funders, alumni.</small></div>
-    <div class="ch" data-ph="1"><b>The Congressman's letter</b><small>Once a month from January 28, approved by him.</small></div>
-    <div class="ch" data-ph="2"><b>YouTube and TikTok</b><small>Clips from interviews we have already recorded.</small></div>
-    <div class="ch" data-ph="3"><b>Facebook, X, Vimeo</b><small>Based on audience, capacity and access.</small></div>
-  </div>
-  <p class="note rv" style="margin-top:1.4em">Five posts a week, each checked and approved. A day with nothing accurate to say stays empty.</p>
+  <p class="foot">Warm, direct and plain. Residents come first, as people with plans. The mission, vision and values are the Congressman's, used word for word.</p>
 </section>
 
-<section class="slide" id="s9">
-  <div class="bg" style="background-image:url('img/cta_61st_2013.jpg')"></div>
-  <h2 class="rv">Six series, so no week starts from a blank page</h2>
-  <div class="grid g3 rv">
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>BLR Explains</h3><div class="more">One idea about housing, money or energy, in plain language. Every fact is checked first.</div></div>
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>Legacy to Future</h3><div class="more">The Congressman's record, tied to the work happening now. He approves each one.</div></div>
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>Community Voices</h3><div class="more">Twelve Englewood residents on what they want to do and build, with signed permission.</div></div>
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>On the Ground</h3><div class="more">Photographs and video from the neighborhood, building a library of our own.</div></div>
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>Partner Spotlight</h3><div class="more">Organizations already doing the work, featured with their consent.</div></div>
-    <div class="card flip" tabindex="0"><span class="hint">Open</span><h3>Opportunity Board</h3><div class="more">Jobs, training, events and ways to help, with one clear next step.</div></div>
+<section class="slide" id="audience" data-s="What we say">
+  <h2>Each audience needs to believe something different</h2>
+  <div class="body picker">
+    <div class="list" id="audList" role="group" aria-label="Choose an audience"></div>
+    <div class="detail" aria-live="polite"><p class="lab">What they need to believe</p><p class="quote" id="audB"></p><p class="lab">Where we reach them</p><p class="big" id="audW"></p><p class="lab">What they see first</p><p class="big" id="audF"></p></div>
   </div>
+  <p class="foot">The Advisory Council hears from us privately, never through public posts.</p>
 </section>
 
-<section class="slide" id="s10">
-  <h2 class="rv">One look, wherever people find us</h2>
-  <div class="chips rv" role="img" aria-label="Brand colors: deep navy, blue, red-orange and amber"><i style="background:#0b173e"></i><i style="background:#2f7bff"></i><i style="background:#ff5a2b"></i><i style="background:#f2a02b"></i></div>
-  <div class="grid g4 rv">
-    <div class="card"><h3>The mark</h3><p>The existing logo stays. Unaltered, in the same corner every time.</p></div>
-    <div class="card"><h3>Color</h3><p>Deep navy first, with blue, red-orange and amber, as on blrcenter.org.</p></div>
-    <div class="card"><h3>Words</h3><p>One idea per graphic, in large type. A source line under every figure.</p></div>
-    <div class="card"><h3>Pictures</h3><p>Real Englewood places and people, with signed permission.</p></div>
-  </div>
-  <p class="note rv" style="margin-top:1.4em">Six sample graphics are in the separate calendar document, ready for the team to react to.</p>
+<section class="slide" id="channels" data-s="How we work">
+  <h2>Start with two channels, then earn the rest</h2>
+  <div class="body"><div id="gantt" class="chart"></div><p class="big" id="ganttRead" aria-live="polite"></p></div>
+  <p class="foot">Drag the date line. YouTube and TikTok depend on the February 10 review. Facebook, X and Vimeo are decided April 1. The Congressman's past congressional and campaign accounts stay untouched until we have written guidance.</p>
 </section>
 
-<section class="slide" id="s11">
-  <div class="clockwrap rv">
+<section class="slide" id="calendar" data-s="How we work">
+  <h2 class="sr">Six months of posts, one theme at a time</h2>
+  <div class="body ring">
     <div id="clock"></div>
-    <div class="clockside">
-      <h2>Six months, one theme at a time</h2>
-      <p class="readk" id="ckMonth"></p>
-      <p class="lead" id="ckTheme"></p>
+    <div>
+      <p class="h2">Six months, one theme at a time</p>
+      <h3 id="ckMonth"></h3>
       <ul id="ckList" class="cklist" aria-live="polite"></ul>
-      <p class="key"><span><i class="sw e"></i>Instagram</span><span><i class="sw c"></i>LinkedIn</span><span><i class="sw ring"></i>The Congressman's letter</span></p>
-      <p class="note">Drag the hand around the ring to see each week. All posts are proposed. More events and content will be added under the strategic direction and guidance of Congressman Rush.</p>
+      <p class="key"><span><i class="sw ig"></i>Instagram</span><span><i class="sw li"></i>LinkedIn</span><span><i class="sw li o"></i>The Congressman's letter</span></p>
     </div>
   </div>
+  <p class="foot">Drag the hand around the ring. All posts are proposed. More events and content will be added under the strategic direction and guidance of Congressman Rush.</p>
 </section>
 
-<section class="slide" id="s12">
-  <div class="bg" style="background-image:url('img/earle_school_2025.jpg');background-color:var(--gold)"></div>
-  <h2 class="rv">Our strongest material is already on the record</h2>
-  <div class="grid g3 rv">
-    <div class="card"><h3>1993</h3><p>A 22-minute <a href="https://freshairarchive.org/segments/former-black-panther-brings-his-civil-rights-agenda-congress">Fresh Air interview</a> as a new member of Congress. It aired January 18, the date King Day falls on this year.</p></div>
-    <div class="card"><h3>1999</h3><p>Bills he cosponsored on lead poisoning prevention, insurance redlining and affordable housing, listed in the <a href="https://www.govinfo.gov/content/pkg/CRI-1999/html/CRI-1999-RUSH-BOBBY-L-A44AE4.htm">Congressional Record index</a>.</p></div>
-    <div class="card"><h3>2019</h3><p>An <a href="https://e4thefuture.org/op-ed-energy-efficiency-can-help-americas-economy-work-for-all/">op-ed on energy efficiency and jobs</a>, written with Pat Stanton. It could have been written for this work.</p></div>
-  </div>
-  <p class="note rv" style="margin-top:1.4em">First step: an index of 25 to 50 items by the end of February. We link to originals until rights are cleared.</p>
+<section class="slide" id="workload" data-s="How we work">
+  <h2 id="grpTitle">48 of 127 posts need a fact check from outside communications</h2>
+  <div class="tabs" id="grpTabs" role="group" aria-label="Group the posts by"></div>
+  <div class="body"><div id="groups" class="chart"></div></div>
+  <p class="foot"><span class="key"><span><i class="sw ig"></i>Instagram</span><span><i class="sw li"></i>LinkedIn</span><span><i class="sw b"></i>Both</span></span> <span id="grpRead" aria-live="polite">Each dot is one proposed post, 127 in all. Point to a dot to read it.</span></p>
 </section>
 
-<section class="slide" id="s13">
-  <h2 class="rv">No record of approval, no post</h2>
-  <div class="steps rv">
-    <div class="step"><b>1. Draft</b><span>Naj, a week ahead, from the calendar</span></div>
-    <div class="step"><b>2. Check</b><span>Fred: facts, source, consent, tone</span></div>
-    <div class="step"><b>3. Clear</b><span>The right person signs off</span></div>
-    <div class="step"><b>4. Record</b><span>Name and date in the calendar</span></div>
-    <div class="step"><b>5. Schedule</b><span>Naj, from a Center-owned account</span></div>
-    <div class="step"><b>6. Report</b><span>One page every Monday</span></div>
+<section class="slide" id="approval" data-s="How we work">
+  <h2>Every post follows one path. What it says decides who clears it.</h2>
+  <div class="body path">
+    <div class="list" id="pathList" role="group" aria-label="Choose a kind of post"></div>
+    <div><ol id="pathSteps" class="steps"></ol><p class="big" id="pathNote" aria-live="polite"></p></div>
   </div>
-  <div class="grid g3 rv">
-    <div class="card" style="border-color:var(--gold)"><h3>The Congressman clears</h3><p>Anything that uses his name, image or voice.</p></div>
-    <div class="card"><h3>Vincent and Joel clear</h3><p>Every program fact, target and partner role.</p></div>
-    <div class="card"><h3>Paula clears</h3><p>Anything about giving, donors or fundraising.</p></div>
+  <p class="foot">No record of approval, no post. If approval has not come in two business days, a cleared post runs in its place.</p>
+</section>
+
+<section class="slide" id="record" data-s="How we work">
+  <h2>Our strongest material is already on the public record</h2>
+  <div class="body"><div id="recLine" class="chart"></div><div class="event" aria-live="polite"><h3 id="recT"></h3><p id="recX" class="big"></p></div></div>
+  <p class="foot">First step: an index of 25 to 50 items by the end of February. We link to originals until rights are cleared. Cosponsored means he backed the bill, not that he wrote it.</p>
+</section>
+
+<section class="slide" id="website" data-s="How we work">
+  <h2>The website should do three jobs by January 19</h2>
+  <div class="body picker site">
+    <div><div class="list" id="siteList" role="group" aria-label="Choose a job"></div><div class="event" aria-live="polite"><p id="siteX" class="big"></p><p id="siteW" class="who"></p></div></div>
+    <div id="site"></div>
+  </div>
+  <p class="foot">Sketch of the home page, not a finished design. A wider redesign waits for a budget.</p>
+</section>
+
+<section class="slide" id="roles" data-s="Who and when">
+  <h2>Each person owns one clear part of the work</h2>
+  <div class="body picker">
+    <div class="list two" id="roleList" role="group" aria-label="Choose a person"></div>
+    <div class="detail" aria-live="polite"><p class="lab" id="roleR"></p><p class="quote" id="roleX"></p></div>
   </div>
 </section>
 
-<section class="slide" id="s14">
-  <div class="bg" style="background-image:url('img/englewood_pano_2012.jpg')"></div>
-  <h2 class="rv">The website: three things a first visitor should find</h2>
-  <div class="grid g3 rv">
-    <div class="card"><h3>Understand us in a minute</h3><p>The mission in one line on the home page, then the origin story and each program in approved words.</p></div>
-    <div class="card"><h3>See that we are current</h3><p>Correct contact details, an up-to-date board page, and recent news.</p></div>
-    <div class="card"><h3>Take a step</h3><p>Give, sign up or get in touch, tested on a phone from start to finish.</p></div>
-  </div>
-  <p class="lead rv" style="margin-top:1.4em">Essentials by January 19. A wider redesign waits for a budget.</p>
+<section class="slide" id="dates" data-s="Who and when">
+  <h2>One week to revise, then we begin</h2>
+  <div class="body"><div id="planLine" class="chart"></div><div class="event" aria-live="polite"><h3 id="planT"></h3><p id="planX" class="big"></p></div></div>
+  <p class="foot">If approvals or accounts slip, the first post waits. Two weeks of cleared posts are held in reserve.</p>
 </section>
 
-<section class="slide" id="s15">
-  <h2 class="rv">Who does what</h2>
-  <ul class="team rv">
-    <li><b>Congressman Rush</b><span>Vision, mission, values. Approves his own voice</span></li>
-    <li><b>Paula</b><span>Fundraising and communications strategy</span></li>
-    <li><b>Joel</b><span>Interim director. Consistency across everything we say</span></li>
-    <li><b>Fred</b><span>Plan, calendar, fact and style checks. Reports to Paula</span></li>
-    <li><b>Naj</b><span>Design, video, photography, scheduling. Reports to Fred</span></li>
-    <li><b>Pete</b><span>Website, email, accounts and security</span></li>
-    <li><b>Vincent</b><span>Program descriptions and program facts</span></li>
-    <li><b>Audrey</b><span>The Congressman's schedule and office</span></li>
-    <li><b>April</b><span>Board roster, bios and consent. Illinois Tech</span></li>
-    <li><b>Vanessa</b><span>Grant writing, in the same approved language</span></li>
+<section class="slide" id="decisions" data-s="Decisions">
+  <div class="dechead"><h2>Seven decisions for today</h2><p id="decCount" class="big" aria-live="polite">0 of 7 agreed</p></div>
+  <ul class="body check" id="decList">
+    <li><button aria-pressed="false"><b>Routine approval</b><span>Fred, with the Congressman on his own name, image and voice</span></button></li>
+    <li><button aria-pressed="false"><b>Reviewers</b><span>Joel names who checks non-grant posts, and who is qualified on wills, taxes, credit and insurance</span></button></li>
+    <li><button aria-pressed="false"><b>Launch</b><span>Instagram and LinkedIn, Monday, January 11</span></button></li>
+    <li><button aria-pressed="false"><b>One community process</b><span>Any survey or community plan is joined to the grant's Community Benefits Plan before dates go out</span></button></li>
+    <li><button aria-pressed="false"><b>Spending</b><span>A named person and a monthly limit</span></button></li>
+    <li><button aria-pressed="false"><b>Accounts</b><span>Center-owned, two administrators each</span></button></li>
+    <li><button aria-pressed="false"><b>What waits</b><span>Good ideas that need more capacity than we have today</span></button></li>
   </ul>
 </section>
 
-<section class="slide" id="s16">
-  <h2 class="rv">Decide on Monday. Post the Monday after.</h2>
-  <div class="timeline rv" id="timeline">
-    <div class="phase now open" tabindex="0"><small>January 5 to 8</small><b>Set up</b><span class="hint">Open</span><ul><li>Accounts opened and secured, owned by the Center</li><li>First two weeks of posts cleared</li><li>First recording session scheduled</li></ul></div>
-    <div class="phase" tabindex="0"><small>From January 11</small><b>Start</b><span class="hint">Open</span><ul><li>Instagram and LinkedIn begin</li><li>King Day on January 18</li><li>Website essentials done by January 19</li></ul></div>
-    <div class="phase" tabindex="0"><small>February 10</small><b>Review</b><span class="hint">Open</span><ul><li>30 days live</li><li>First targets, set from real numbers</li><li>Decide on YouTube and TikTok</li></ul></div>
-    <div class="phase" tabindex="0"><small>March to June</small><b>Build</b><span class="hint">Open</span><ul><li>Survey, maps and community plan themes</li><li>April 1: decide on Facebook, X and Vimeo</li><li>June 30: six-month report</li></ul></div>
+<section class="slide dark" id="close" data-s="Decisions">
+  <div class="photo" style="background-image:url('img/englewood_pano_2012.jpg')"></div>
+  <div class="fill">
+    <h1>What would make this work better?</h1>
+    <p class="big">For the Congressman, for our supporters, and for Englewood.</p>
+    <p class="small">blrcenter.org. Photographs of Englewood by Payton Chung (CC BY 2.0) and David Wilson (CC BY 2.0), via Wikimedia Commons, tinted.</p>
   </div>
 </section>
+</main>
 
-<section class="slide" id="s17">
-  <h2 class="rv">Seven decisions for today</h2>
-  <ul class="check rv" id="decisions">
-    <li tabindex="0"><span class="box"></span><div><b>Who approves routine posts</b><span>Proposed: Fred, with the Congressman on his own name, image and voice</span></div></li>
-    <li tabindex="0"><span class="box"></span><div><b>First channels</b><span>Proposed: Instagram and LinkedIn</span></div></li>
-    <li tabindex="0"><span class="box"></span><div><b>Launch date</b><span>Proposed: Monday, January 11</span></div></li>
-    <li tabindex="0"><span class="box"></span><div><b>Who can authorize spending</b><span>A named person and a monthly limit</span></div></li>
-    <li tabindex="0"><span class="box"></span><div><b>Account ownership and security</b><span>Center-owned, with two administrators each</span></div></li>
-    <li tabindex="0"><span class="box"></span><div><b>January priorities</b><span>What must be ready, and who leads each piece</span></div></li>
-    <li tabindex="0"><span class="box"></span><div><b>What we defer</b><span>Good ideas that wait until we have the capacity</span></div></li>
-  </ul>
-  <p class="note rv" id="decCount">0 of 7 agreed</p>
-</section>
-
-<section class="slide" id="s18">
-  <div class="bg" style="background-image:url('img/st_martin.jpg')"></div>
-  <h1 class="rv">What would make this work better?</h1>
-  <p class="lead rv">For the Congressman, for our supporters, and for Englewood.</p>
-  <p class="note rv">blrcenter.org &middot; Photographs of Englewood by David Wilson (CC BY 2.0), MrHarman (CC BY-SA 4.0), Legimet (CC BY-SA 4.0) and Payton Chung (CC BY 2.0), via Wikimedia Commons, tinted. Sources: BLR Center Strategic Roadmap, December 2026; CMAP; public records as linked.</p>
-</section>
-
-</div>
-<div class="nav" aria-label="Slide navigation"><button class="navbtn" id="prev" title="Previous" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button class="navbtn" id="next" title="Next" aria-label="Next slide"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button></div>
-<div class="brand">Working draft for team review</div>
-<div class="help">Arrow keys to move &middot; Select cards to open &middot; N for presenter notes</div>
-<div class="counter" id="counter">1 / 19</div>
-<div class="bar"><i id="bar"></i></div>
+<button class="arrow prev" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="arrow next" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<nav class="bar" aria-label="Slides"><div id="dots"></div><p id="counter"></p><button id="all">All slides</button><button id="notesBtn">Notes</button></nav>
+<div id="tip" role="status"></div>
 <script src="notes.js"></script>
 <script src="posts.js"></script>
 <script src="app.js"></script>
