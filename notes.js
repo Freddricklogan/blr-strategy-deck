@@ -1,9 +1,19 @@
 /* Presenter notes, keyed by slide id. Press N to open them.
    This file is public along with the page: keep donor, budget and guest details out of it. */
 window.BLR_NOTES = {
+  "logos": [
+    "The circle mark stays the main logo. The BLR wordmark is used on some pieces, and BLR in photographs when the picture should lead.",
+    "Select each piece and ask: does this feel like the same organization?",
+    "Joel confirms the rules against the brand guide before anything is printed."
+  ],
+  "posts": [
+    "Read one caption aloud. Does it sound like us?",
+    "The mission is word for word. The grant wording is word for word.",
+    "Brackets mark what a real person, event or link will fill in."
+  ],
   "cover": [
     "This is a working session. The aim is to leave with decisions, names and dates.",
-    "The three lines are the message everything else supports.",
+    "The letters move slowly. The three lines are the message everything else supports.",
     "Left and right arrows move through the slides."
   ],
   "summary": [
@@ -11,7 +21,9 @@ window.BLR_NOTES = {
     "Reviewers are the new item. Vincent checks grant posts only. Joel names someone for the rest."
   ],
   "initiative": [
-    "Select each part of the block. Every line comes from the approved description.",
+    "Let the 160 sites rise and the count finish before you speak. Then grab the neighborhood and turn it.",
+    "Select each part. Every line comes from the approved description.",
+    "It is a sketch, not a map. Only the 160 is a real count.",
     "Read the status sentence exactly as written. The grant is pending, not secured.",
     "The grant would pay for planning, not construction."
   ],
@@ -39,6 +51,7 @@ window.BLR_NOTES = {
   ],
   "channels": [
     "Drag the date line from January 4 to April.",
+    "Select each channel name for its audience, weekly rhythm, who makes it, and what we watch.",
     "Five posts a week, for a team with limited hours. Accuracy comes before volume."
   ],
   "calendar": [

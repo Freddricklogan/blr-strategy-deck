@@ -28,9 +28,9 @@
   }
   document.addEventListener('slide', function () { tip.classList.remove('on'); });
 
-  /* ---- the block: what the proposed initiative covers ---- */
+  /* ---- a drawn block, used in an example post ---- */
   (function () {
-    var host = $('block'), svg = el('svg', { viewBox: '0 0 900 420', role: 'group', 'aria-label': 'A block in Englewood' }, host), parts = [];
+    var host = $('block'), svg = el('svg', { viewBox: '0 0 900 420', role: 'group', 'aria-label': 'A block in Englewood' }, host);
     el('rect', { x: 0, y: 352, width: 900, height: 5, fill: INK }, svg);
     function house(g, x, dash) {
       var a = { fill: dash ? '#fff' : '#e6ebf7', stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' }; if (dash) a['stroke-dasharray'] = '9 8';
@@ -41,8 +41,6 @@
     function part(name, title, text, cx, draw) {
       var g = el('g', {}, svg); el('rect', { x: cx[0], y: 90, width: cx[1] - cx[0], height: 318, fill: 'transparent' }, g); draw(g);
       var t = el('text', { x: (cx[0] + cx[1]) / 2, y: 392, 'text-anchor': 'middle', 'font-size': 19 }, g, name), u = el('rect', { x: cx[0] + 10, y: 404, width: cx[1] - cx[0] - 20, height: 5, fill: AMBER, opacity: 0 }, g);
-      function show() { parts.forEach(function (p) { var on = p.g === g; p.u.setAttribute('opacity', on ? 1 : 0); p.t.setAttribute('font-weight', on ? 700 : 400); p.t.setAttribute('class', on ? 't' : ''); p.g.setAttribute('aria-pressed', on); }); $('blT').textContent = title; $('blX').textContent = text; }
-      pick(g, name, show); parts.push({ g: g, t: t, u: u, show: show });
     }
     part('Homes', 'Homes people live in now', 'Lower household energy costs, and older homes that are safer and healthier.', [0, 235], function (g) { house(g, 14); house(g, 124); });
     part('Apartments', 'Apartment buildings', 'Renewed buildings, with rent protections to help current residents stay as the neighborhood improves.', [245, 425], function (g) {
@@ -56,7 +54,7 @@
       el('rect', { x: 466, y: 290, width: 70, height: 40, fill: AMBER, stroke: INK, 'stroke-width': 1.5 }, g); el('rect', { x: 558, y: 290, width: 34, height: 62, fill: INK }, g);
     });
     part('160 vacant sites', 'Sites now vacant', 'Preparation of 160 sites, now vacant, for new single-family homes that help families build wealth through homeownership.', [635, 895], function (g) { house(g, 660, 1); house(g, 776, 1); });
-    parts[0].show();
+    
   })();
 
   /* ---- population, 2000 = 0 ---- */
@@ -80,7 +78,15 @@
       pts.forEach(function (q, k) { q.de.setAttribute('r', k === cur ? 11 : 7); q.dc.setAttribute('r', k === cur ? 11 : 7); q.t.setAttribute('font-weight', k === cur ? 700 : 400); });
       $('popYear').textContent = p.y; $('popE').textContent = pct(p.e); $('popC').textContent = pct(p.c); $('popNote').textContent = p.n; say(svg, p.y, p.y + ': Englewood ' + pct(p.e) + ', Chicago ' + pct(p.c) + ' compared with 2000');
     }
-    slider(svg, 'Year', 2000, 2024, function (q) { var b = 0; pts.forEach(function (p, k) { if (Math.abs(X(p.y) - q[0]) < Math.abs(X(pts[b].y) - q[0])) b = k; }); set(b); }, function (d) { set(cur + d); });
+    /* plays once when the slide opens: the lines draw from 2000 to 2024 */
+    var cp = el('clipPath', { id: 'popClip' }, el('defs', {}, svg)), cr = el('rect', { x: 0, y: 0, width: W, height: H }, cp), run = 0, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    svg.querySelectorAll('polyline,polygon,circle').forEach(function (e) { e.setAttribute('clip-path', 'url(#popClip)'); });
+    function play() {
+      if (calm) return set(2); var id = ++run, t0 = null; set(0);
+      requestAnimationFrame(function step(t) { if (id !== run) { cr.setAttribute('width', W); return; } t0 = t0 || t; var k = Math.min(1, (t - t0) / 2600), y = 2000 + 24 * k; cr.setAttribute('width', k < 1 ? X(y) + 12 : W); var at = y >= 2024 ? 2 : y >= 2010 ? 1 : 0; if (at !== cur) set(at); if (k < 1) requestAnimationFrame(step); });
+    }
+    $('popPlay').onclick = play; var seen = false; document.addEventListener('slide', function (e) { if (e.detail === 'people') { if (!seen) { seen = true; play(); } } else run++; });
+    slider(svg, 'Year', 2000, 2024, function (q) { run++; cr.setAttribute('width', W); var b = 0; pts.forEach(function (p, k) { if (Math.abs(X(p.y) - q[0]) < Math.abs(X(pts[b].y) - q[0])) b = k; }); set(b); }, function (d) { set(cur + d); });
     set(2);
   })();
 
@@ -150,8 +156,17 @@
     $('gantt').classList.add('scroll'); var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H }, $('gantt')), defs = el('defs', {}, svg), p = el('pattern', { id: 'hatch', width: 10, height: 10, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
     el('rect', { width: 10, height: 10, fill: '#fff' }, p); el('rect', { width: 5, height: 10, fill: '#8f9abb' }, p);
     for (var m = 1; m < 7; m++) { var x = X(Math.max(t0, utc(m, 1))); el('line', { x1: x, x2: x, y1: 30, y2: H, stroke: RULE, 'stroke-width': 1.5 }, svg); el('text', { x: x + 6, y: 22, 'font-size': 17 }, svg, ML[m - 1]); }
+    var info = [
+      [['Who it is for', 'Englewood residents first, then partners and students.'], ['What runs', 'Monday: Legacy to Future or BLR Explains. Wednesday: BLR Explains. Friday: Community Voices, On the Ground or Opportunity Board.'], ['Who makes it', 'Naj designs, films and schedules. Fred checks. Graphics, short video, and Stories at events.'], ['What we watch', 'Saves, shares and comments, and sign-ups from Englewood.']],
+      [['Who it is for', 'Donors, partners, public agencies and alumni.'], ['What runs', 'Tuesday: BLR Explains or Legacy to Future. Thursday: Partner Spotlight, or the letter on the last Thursday.'], ['Who makes it', 'Fred drafts, Naj designs. Charts, short articles and partner features.'], ['What we watch', 'Inquiries, and meetings that began with something we posted.']],
+      [['Who it is for', 'Supporters and neighbors who want to hear from him directly.'], ['What runs', 'One letter a month, 600 to 900 words, on the last Thursday. Six by the end of June.'], ['Who makes it', 'Fred, with a co-writer Joel assigns, from a recorded conversation. The Congressman approves every word.'], ['What we watch', 'Subscribers and replies. We still need to choose Substack or an email newsletter.']],
+      [['Who it is for', 'People who would rather watch than read.'], ['What runs', 'Short clips from the monthly recording session and Community Voices, all with captions.'], ['Who makes it', 'Naj edits from video already recorded, so it adds reach without new filming.'], ['What has to be true', 'On February 10, five posts a week is holding steady and approvals are on time.']],
+      [['Who it is for', 'To be decided on April 1.'], ['The questions', 'Are the people we want there? Do we have the hours? Can we get access?'], ['Who decides', 'Paula and Fred, with Pete on access and security.'], ['Until then', 'We reserve the names for the Center and post nothing.']]
+    ], pickd = 0, labels = [];
+    function detail(i) { pickd = i; labels.forEach(function (l, k) { l.setAttribute('font-weight', k === i ? 700 : 400); l.previousSibling.setAttribute('opacity', k === i ? 1 : 0); l.parentNode.setAttribute('aria-pressed', k === i); }); var r = rows[i]; $('chT').textContent = r[0] + (i === 4 ? ': decided April 1' : cur >= r[1] ? (i === 3 ? ': possible, if the review supports it' : ': running on ' + long(cur)) : i === 3 ? ': March 1 at the earliest' : ': starts ' + long(r[1])); window.BLR_dl($('chD'), info[i]); }
     rows.forEach(function (r, i) {
-      var y = T + i * row; el('text', { x: 0, y: y + 25, 'font-size': 19, 'font-weight': 600, 'class': 't' }, svg, r[0]);
+      var y = T + i * row, lg = el('g', {}, svg); el('rect', { x: 0, y: y + 1, width: L - 12, height: 36, fill: 'transparent' }, lg); el('rect', { x: 0, y: y + 33, width: L - 26, height: 4, fill: AMBER }, lg); labels.push(el('text', { x: 0, y: y + 25, 'font-size': 19, 'class': 't' }, lg, r[0]));
+      pick(lg, r[0], function () { detail(i); }); lg.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
       if (r[3] === 2) [[1, 28], [2, 25], [3, 25], [4, 29], [5, 27], [6, 24]].forEach(function (d) { el('circle', { cx: X(utc(d[0], d[1])), cy: y + 18, r: 10, fill: INK }, svg); });
       else if (r[3] === 3) { el('circle', { cx: X(r[1]), cy: y + 18, r: 10, fill: '#fff', stroke: INK, 'stroke-width': 3 }, svg); el('text', { x: X(r[1]) + 20, y: y + 24, 'font-size': 17 }, svg, 'Decision on April 1'); }
       else el('rect', { x: X(r[1]), y: y + 4, width: X(t1) - X(r[1]), height: 28, rx: 3, fill: r[3] ? 'url(#hatch)' : r[2], stroke: r[3] ? '#8f9abb' : 'none', 'stroke-width': 2 }, svg);
@@ -162,7 +177,7 @@
       line.setAttribute('x1', x); line.setAttribute('x2', x); flag.setAttribute('x', fx); ft.setAttribute('x', fx + 41); ft.textContent = lab(cur);
       var on = rows.filter(function (r) { return r[4] && r[1] <= cur; }).map(function (r) { return r[4]; }), s = long(cur) + ': ';
       s += on.length ? (on.length > 1 ? on.slice(0, -1).join('; ') + '; and ' + on[on.length - 1] : on[0]) + '.' : 'nothing is posted yet. Accounts are secured and the first posts are revised and cleared.';
-      $('ganttRead').textContent = s; say(svg, Math.round((cur - t0) / DAY), s);
+      detail(pickd); say(svg, Math.round((cur - t0) / DAY), s);
     }
     slider(svg, 'Date', 0, 177, function (q) { set(t0 + (q[0] - L) / (W - L - R) * (t1 - t0)); }, function (d) { set(cur + d * 7 * DAY); });
     set(utc(1, 11));
@@ -172,6 +187,7 @@
   (function () {
     var P = window.BLR_POSTS, t0 = utc(1, 1), days = 181, S = 600, O = 300;
     var M = [['January', 'Who we are', 0, 31], ['February', 'Homes and legacy', 31, 28], ['March', 'Lower bills, local jobs', 59, 31], ['April', 'Fair housing and money', 90, 30], ['May', 'Pass it down', 120, 31], ['June', 'Owning a home', 151, 30]];
+    var ABOUT = ['Introduce the Center and why it starts in Englewood. King Day is January 18, website essentials January 19, the first letter January 28.', 'Black History Month, through housing and institutions. The 30-day review is February 10, the letter February 25.', 'Energy savings as economic development, with Women\u2019s History Month. Clips could start March 1. The letter is March 25.', 'Fair Housing Month and Financial Literacy Month. More channels are decided April 1. The letter is April 29.', 'Inheritance, repairs and lead safety, for families who want to keep a home. The letter is May 27.', 'National Homeownership Month and Juneteenth. The last letter is June 24, the six-month report June 30.'];
     function ang(d) { return (d + .5) / days * 2 * Math.PI * (350 / 360) - Math.PI / 2 + Math.PI / 36; }
     function xy(d, r) { var a = ang(d); return [O + r * Math.cos(a), O + r * Math.sin(a)]; }
     var svg = el('svg', { viewBox: '0 0 600 600' }, $('clock'));
@@ -203,11 +219,11 @@
       var h = xy((a + b) / 2, 160); hand.setAttribute('x2', h[0]); hand.setAttribute('y2', h[1]); knob.setAttribute('cx', h[0]); knob.setAttribute('cy', h[1]);
       M.forEach(function (m, j) { m.band.setAttribute('stroke', j === k ? INK : '#e6ebf7'); m.label.setAttribute('style', 'fill:' + (j === k ? '#fff' : '#465072')); });
       var ul = $('ckList'), cnt = 0; ul.innerHTML = '';
-      function li(cls, date, text) { var l = document.createElement('li'), i = document.createElement('i'), s = document.createElement('span'), t = document.createElement('div'); i.className = cls; s.textContent = date; t.textContent = text; l.append(i, s, t); ul.appendChild(l); }
-      dots.forEach(function (o) { var on = o.d >= a && o.d <= b; o.dots.forEach(function (c) { c.setAttribute('opacity', on ? 1 : .5); }); if (on) { cnt++; li('sw ' + (o.p[1] === 1 ? 'li' : 'ig'), lab(t0 + o.d * DAY), o.p[3] + (o.p[1] === 2 ? ' (both channels)' : '')); } });
-      if (n === 1) [['Jan 4', 'Working session: decisions and approvals'], ['Jan 5', 'Accounts secured, owned by the Center'], ['Jan 8', 'Final revisions done, first two weeks cleared']].forEach(function (r) { li('', r[0], r[1]); });
+      function li(cls, date, text, sub) { var l = document.createElement('li'), i = document.createElement('i'), s = document.createElement('span'), t = document.createElement('div'); i.className = cls; s.textContent = date; t.textContent = text; if (sub) { var m = document.createElement('small'); m.textContent = sub; t.appendChild(m); } l.append(i, s, t); ul.appendChild(l); }
+      dots.forEach(function (o) { var on = o.d >= a && o.d <= b; o.dots.forEach(function (c) { c.setAttribute('opacity', on ? 1 : .5); }); if (on) { cnt++; li('sw ' + (o.p[1] === 1 ? 'li' : 'ig'), lab(t0 + o.d * DAY), o.p[3] + (o.p[1] === 2 ? ' (both channels)' : ''), window.BLR_SERIES[o.p[2]] + '. First check: ' + window.BLR_REVIEW[o.p[4]]); } });
+      if (n === 1) [['Jan 4', 'Working session', 'Approvals, reviewers, accounts and the launch date'], ['Jan 5', 'Accounts opened and secured', 'Owned by the Center, two administrators each'], ['Jan 6', 'First recording with the Congressman, if his schedule allows', 'It supplies his first letter and four to six clips'], ['Jan 8', 'Final revisions done', 'The first two weeks of posts are cleared and held ready']].forEach(function (r) { li('', r[0], r[1], r[2]); });
       var at0 = t0 + a * DAY; c1.textContent = 'Week of'; c2.textContent = lab(at0); c3.textContent = n === 1 ? 'Final revisions' : cnt + (cnt === 1 ? ' post' : ' posts');
-      $('ckMonth').textContent = n === 1 ? 'Before we launch' : M[k][0] + ': ' + M[k][1].charAt(0).toLowerCase() + M[k][1].slice(1); say(svg, n, 'Week of ' + lab(at0) + ', ' + M[k][1] + ', ' + cnt + ' posts');
+      $('ckMonth').textContent = n === 1 ? 'Before we launch' : M[k][0] + ': ' + M[k][1].charAt(0).toLowerCase() + M[k][1].slice(1); $('ckAbout').textContent = n === 1 ? 'Nothing is posted this week. It is kept for revisions.' : ABOUT[k]; say(svg, n, 'Week of ' + lab(at0) + ', ' + M[k][1] + ', ' + cnt + ' posts');
     }
     slider(svg, 'Week', 1, last, function (q) { var a = Math.atan2(q[1] - O, q[0] - O) + Math.PI / 2 - Math.PI / 36; while (a < -Math.PI / 36) a += 2 * Math.PI; set(wk(Math.max(0, Math.min(days - 1, Math.floor(a / (2 * Math.PI) * 360 / 350 * days))))); }, function (d) { set(w + d); });
     set(2);

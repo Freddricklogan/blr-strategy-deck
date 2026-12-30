@@ -96,21 +96,24 @@
     ['Vanessa Taliferro', 'Grant writer', 'Writes grant proposals in the same approved language.']
   ], function (a) { return a[0]; }, function (a) { $('roleR').textContent = a[1]; $('roleX').textContent = a[2]; $('roleX').style.fontSize = a[2].length > 160 ? '1.3em' : ''; });
   var paths = [
-    ['A routine post', 'Fred clears it', 'Photographs, listings and sourced figures from the approved list.'],
-    ['The Congressman\u2019s words or image', 'The Congressman', 'He sees it before it is scheduled. This includes his monthly letter.'],
-    ['A fact about the grant', 'Vincent Barnes', 'The approved status sentence and description are used word for word.'],
-    ['Housing, energy or health advice', 'Reviewer named by Joel', 'No reviewer yet. These posts wait until there is one.'],
-    ['Wills, taxes, credit or insurance', 'A qualified person', 'Joel to identify someone qualified. These posts never go out as general advice.'],
-    ['A partner or a resident', 'The person or partner shown', 'Written consent first, and they see the post before it runs.'],
-    ['Giving or donors', 'Paula Hamernick', 'One giving message, one giving link.']
+    ['A routine post', 'Fred clears it', '29 posts', 'Jan 15. King Day weekend: where neighbors can serve.', 'Listings confirmed with the host, photographs we have rights to, figures from the approved list.', 'It waits. A cleared post from the reserve runs in its place.'],
+    ['The Congressman\u2019s words or image', 'The Congressman', '24 posts', 'Jan 28. His first letter: why I came home to Englewood.', 'It sounds like him, it is accurate, and he is comfortable with the photograph.', 'It waits for him, however long that takes. Nothing goes out in his name without his yes.'],
+    ['A fact about the grant', 'Vincent Barnes', '10 posts', 'Mar 11. What a planning grant does, and does not, pay for.', 'The approved status sentence and description, word for word. Grant facts only.', 'The grant line comes out, or the post waits.'],
+    ['Housing, energy or health', 'Reviewer named by Joel', '24 posts', 'Jan 25. Buy a home, keep a home, pass it on: three kinds of homeowner.', 'The information is right, current and general, with a source.', 'These posts wait until Joel names a reviewer. The first is due January 25.'],
+    ['Wills, taxes, credit or insurance', 'A qualified person', '14 posts', 'Feb 17. Credit, savings, debt: which to tackle first.', 'It is legally sound, and it never reads as advice for one person\u2019s situation.', 'These posts wait until someone qualified is found. The first is due February 17.'],
+    ['A partner or a resident', 'The person or partner shown', '26 posts', 'Jan 22. Interview 1: what would you build on your block?', 'Signed consent, the right name and title, and a final look at the clip or quote.', 'It does not run. A person can say no at any point.'],
+    ['Giving or donors', 'Paula Hamernick', '4 posts', 'Jan 19. Why an institution needs program funding and operating support.', 'One giving message, one giving link, and no donor named without permission.', 'It waits for Paula.']
   ];
+  function dl(host, rows) { host.innerHTML = ''; rows.forEach(function (r) { var d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = r[0]; v.textContent = r[1]; d.append(t, v); host.appendChild(d); }); }
+  window.BLR_dl = dl;
   picker('pathList', paths, function (a) { return a[0]; }, function (a) {
     $('pathSteps').innerHTML = '';
-    [['Draft', 'Naj, a week ahead'], ['Check', 'Fred: facts, source, tone'], ['Clear', a[1]], ['Record', 'Name and date'], ['Post', 'Naj schedules it']].forEach(function (s, i) {
+    [['Draft', 'Naj, 7 days before'], ['Check', 'Fred, 5 days before'], ['Clear', a[1] + ', 3 days before'], ['Record', 'Name and date, same day'], ['Post', 'Naj schedules it']].forEach(function (s, i) {
       var l = document.createElement('li'), b = document.createElement('b'), t = document.createElement('span'); b.textContent = s[0]; t.textContent = s[1]; if (i === 2) l.className = 'hot'; l.append(b, t); $('pathSteps').appendChild(l);
     });
-    $('pathNote').textContent = a[2];
+    dl($('pathD'), [['Example from the calendar', a[3]], ['What they look for', a[4]], ['If it is not cleared in time', a[5]]]);
   });
+  all('#pathList button').forEach(function (b, i) { var m = document.createElement('small'); m.textContent = paths[i][2]; b.appendChild(m); });
   all('#pillars button').forEach(function (b) { b.onclick = function () { all('#pillars button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }; });
   var dec = all('#decList button');
   dec.forEach(function (b) { b.onclick = function () { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); var k = dec.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; }).length; $('decCount').textContent = k + ' of ' + dec.length + ' agreed' + (k === dec.length ? '. Ready for January 11.' : ''); }; });
