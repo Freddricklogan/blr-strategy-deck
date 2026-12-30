@@ -1,25 +1,8 @@
-/* Slides, arrows, overview, simple pickers and the notes window. No libraries. */
+/* Slides, arrows, overview, and simple pickers. No libraries. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var all = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
-  var slides = all('.slide'), n = slides.length, cur = 0, body = document.body, canLink = true, chan = null;
-  try { chan = new BroadcastChannel('blr-deck-2027'); } catch (e) {}
-
-  /* ---- notes window ---- */
-  if (/[?&]notes=1/.test(location.search)) {
-    body.className = 'pres';
-    var pn = document.createElement('div'); pn.className = 'pn'; body.appendChild(pn);
-    var show = function (i) {
-      var s = slides[i]; pn.innerHTML = '';
-      var p = document.createElement('p'), h = document.createElement('h3'), u = document.createElement('ul');
-      p.textContent = 'Slide ' + (i + 1) + ' of ' + n; h.textContent = s.querySelector('h1,h2').textContent;
-      (window.BLR_NOTES[s.id] || []).forEach(function (t) { var l = document.createElement('li'); l.textContent = t; u.appendChild(l); });
-      pn.append(p, h, u);
-    };
-    if (chan) { chan.onmessage = function (e) { if (e.data.at != null) show(e.data.at); }; chan.postMessage({ ask: 1 }); }
-    document.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (d && chan) chan.postMessage({ step: d }); });
-    show(0); return;
-  }
+  var slides = all('.slide'), n = slides.length, cur = 0, body = document.body, canLink = true;
 
   /* ---- progress bar ---- */
   slides.forEach(function (s, i) {
@@ -40,16 +23,12 @@
     slides[cur].scrollTop = 0;
     /* some previews block address changes; the deck must keep working there */
     if (canLink && !quiet) { try { history.replaceState(null, '', '#' + slides[cur].id); } catch (e) { canLink = false; } }
-    if (chan) chan.postMessage({ at: cur });
     document.dispatchEvent(new CustomEvent('slide', { detail: slides[cur].id }));
   }
   function overview(on) { body.classList.toggle('over', on); $('all').textContent = on ? 'Close' : 'All slides'; go(cur); if (on) slides[cur].scrollIntoView({ block: 'center' }); }
   $('prev').onclick = function () { go(cur - 1); }; $('next').onclick = function () { go(cur + 1); };
   all('[data-go]').forEach(function (b) { b.onclick = function () { go(cur + 1); }; });
   $('all').onclick = function () { overview(!body.classList.contains('over')); };
-  function notes() { window.open(location.pathname + '?notes=1', 'blr-notes', 'width=560,height=720'); }
-  if (/^(https?|file):$/.test(location.protocol)) $('notesBtn').onclick = notes; else $('notesBtn').hidden = true;
-  if (chan) chan.onmessage = function (e) { if (e.data.ask) chan.postMessage({ at: cur }); if (e.data.step) go(cur + e.data.step); };
 
   /* left and right always change slides; charts use up and down */
   document.addEventListener('keydown', function (e) {
@@ -60,7 +39,6 @@
     else if (k === 'Home') go(0); else if (k === 'End') go(n - 1);
     else if (k === 'Escape') overview(false);
     else if (k === 'o' || k === 'O') overview(!body.classList.contains('over'));
-    else if ((k === 'n' || k === 'N') && !$('notesBtn').hidden) notes();
   });
   /* swipe on phones, but not while dragging a chart */
   var sx = null, sy;

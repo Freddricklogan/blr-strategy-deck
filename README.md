@@ -4,7 +4,7 @@ Interactive slide deck for the BLR Center for Flourishing Communities, prepared 
 
 ## Run it
 
-Open `index.html` in any browser. No build step. The left and right arrows (on screen or on the keyboard) move between slides. `O` shows all slides and `N` opens presenter notes in a second window. Drag the charts, or focus one and press Up or Down.
+Open `index.html` in any browser. No build step. The left and right arrows (on screen or on the keyboard) move between slides. `O` shows all slides. Drag the charts, or focus one and press Up or Down.
 
 ## Files
 
@@ -15,7 +15,6 @@ Open `index.html` in any browser. No build step. The left and right arrows (on s
 - `looks.js`: logo use and example posts
 - `city.js`: the moving neighborhood, drawn on canvas without libraries
 - `posts.js`: proposed posts shown in the calendar and workload charts (titles only)
-- `notes.js`: presenter notes (public, so keep donor, budget and guest details out)
 - `img/`: Englewood photography
 
 ## Credits
